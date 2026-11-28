@@ -73,6 +73,7 @@ export class DisenosGuardados implements OnInit, OnDestroy {
   showAllSaved = false;
   readonly previewSize = 4;
   private readonly brokenImages = new Set<string>();
+  private readonly backendOrigin = new URL(environment.apiUrl).origin;
   private readonly pendingFavorite = new Set<number>();
 
   ngOnInit(): void {
@@ -399,7 +400,7 @@ export class DisenosGuardados implements OnInit, OnDestroy {
           const index = this.favorites.findIndex((f) => f.productId === id);
           this.favorites = this.favorites.filter((f) => f.productId !== id);
           this.pendingFavorite.delete(id);
-          // Permite deshacer la acción desde el snackbar
+          this.cdr.markForCheck(); // <-- AGREGAR AQUÍ
           this.snackBar
             .open('Se quitó de tus diseños guardados', 'Deshacer', { duration: 4000 })
             .onAction()
@@ -408,6 +409,7 @@ export class DisenosGuardados implements OnInit, OnDestroy {
         error: (err) => {
           console.error('No se pudo quitar de favoritos:', err);
           this.pendingFavorite.delete(id);
+          this.cdr.markForCheck(); // <-- Y AQUÍ
           this.notify('No se pudo quitar de favoritos');
         },
       });
@@ -511,11 +513,13 @@ export class DisenosGuardados implements OnInit, OnDestroy {
   // ---------- Utilidades de la vista ----------
 
   productImage(product: ProductDTO): string | undefined {
-    return (
+    const url =
       product.mainImageUrl ||
       product.images?.find((i) => i.principal)?.url ||
-      product.images?.[0]?.url
-    );
+      product.images?.[0]?.url;
+    if (!url) return undefined;
+    if (/^https?:\/\//i.test(url)) return url;
+    return url.startsWith('/') ? this.backendOrigin + url : url;
   }
 
   hasImage(url?: string): boolean {

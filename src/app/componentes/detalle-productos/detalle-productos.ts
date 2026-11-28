@@ -48,8 +48,7 @@ export class DetalleProductos implements OnInit {
   // El backend devuelve las imágenes como rutas relativas (/media/products/...),
   // por eso se les antepone el origen del backend (http://localhost:8080).
   private readonly backendOrigin = new URL(environment.apiUrl).origin;
-  readonly placeholderImage = 'assets/placeholder-mueble.svg';
-
+  readonly placeholderImage = 'placeholder-mueble.svg';
   product: ProductDTO | null = null;
   loading = true;
   errorMessage = '';

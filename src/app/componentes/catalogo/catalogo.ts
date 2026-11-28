@@ -21,6 +21,7 @@ import {Router} from '@angular/router';
 import { MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {CommerceService} from '../../services/commerce-service';
 import {AuthService} from '../../core/auth/auth.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-catalog',
@@ -64,6 +65,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   sortBy: 'recent' | 'priceAsc' | 'priceDesc' = 'recent';
   isLoading = false;
   errorMessage = '';
+  activeView: 'sections' | 'newest' | 'bestSellers' = 'sections';
 
   // Paginación (8 por página: 4 en "Lo más novedoso" y 4 en "Lo más vendido")
   currentPage = 0;
@@ -73,6 +75,9 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
   // Favoritos locales (opcional si aún no tienes endpoint de favoritos)
   favoriteIds = new Set<number>();
+
+  private readonly backendOrigin = new URL(environment.apiUrl).origin;
+  readonly placeholderImage = 'placeholder-mueble.svg';
 
   ngOnInit(): void {
     this.loadCategories();
@@ -171,6 +176,26 @@ export class CatalogComponent implements OnInit, OnDestroy {
     return this.products.slice(4, 8);
   }
 
+  openViewAll(section: 'newest' | 'bestSellers'): void {
+    this.activeView = section;
+    this.currentPage = 0;
+    this.pageSize = 12;
+    this.loadProducts();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  closeViewAll(): void {
+    this.activeView = 'sections';
+    this.currentPage = 0;
+    this.pageSize = 8;
+    this.loadProducts();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  get activeViewTitle(): string {
+    return this.activeView === 'newest' ? 'Lo más novedoso' : 'Lo más vendido';
+  }
+
   // Marca en el catálogo los favoritos que el usuario ya tiene guardados
   loadFavorites(): void {
     if (!this.authService.isAuthenticated() || !this.authService.hasRole('COMPRADOR')) return;
@@ -251,12 +276,13 @@ export class CatalogComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.commerceService.addItem(product.productId, 1)
+    this.commerceService
+      .addItem(product.productId, 1)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
           this.snackBar.open('Producto agregado al carrito', 'Cerrar', {
-            duration: 3000
+            duration: 3000,
           });
           this.cdr.markForCheck();
         },
@@ -264,10 +290,10 @@ export class CatalogComponent implements OnInit, OnDestroy {
           this.snackBar.open(
             error.error?.message ?? 'No se pudo agregar el producto al carrito',
             'Cerrar',
-            { duration: 4000 }
+            { duration: 4000 },
           );
           this.cdr.markForCheck();
-        }
+        },
       });
   }
 
@@ -296,6 +322,18 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
   getStars(rating: number = 5): number[] {
     return Array.from({ length: 5 }, (_, i) => (i < Math.round(rating) ? 1 : 0));
+  }
+
+  resolveImage(p: ProductDTO): string {
+    const url = p.mainImageUrl || p.images?.[0]?.url;
+    if (!url) return this.placeholderImage;
+    if (/^https?:\/\//i.test(url)) return url;
+    return url.startsWith('/') ? this.backendOrigin + url : url;
+  }
+
+  onImageError(e: Event): void {
+    const img = e.target as HTMLImageElement;
+    if (!img.src.endsWith(this.placeholderImage)) img.src = this.placeholderImage;
   }
 }
 
