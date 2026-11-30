@@ -18,6 +18,8 @@ export class HeaderComponente {
   protected readonly PerfilCompradorDatosComponente = PerfilCompradorDatosComponente;
 
   mostrarMensaje = false;
+  mensajeaplicacionMovil = false;
+
 
   validarAccesoVendedor(): void {
     if (!this.auth.isAuthenticated()) {
@@ -37,5 +39,10 @@ export class HeaderComponente {
 
   cerrarModal(): void {
     this.mostrarMensaje = false;
+    this.mensajeaplicacionMovil = false;
+  }
+
+  MensajeAplicacionMovil(): void {
+    this.mensajeaplicacionMovil = true;
   }
 }

@@ -311,7 +311,7 @@
   background: #ffffff;
   border-radius: 18px;
   text-align: center;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
   animation: aparecerModal 0.25s ease;
 }
 

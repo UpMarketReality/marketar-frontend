@@ -48,6 +48,7 @@
     >
     <nav class="header-actions" aria-label="Acciones de cuenta">
       <button
+        (click)="MensajeAplicacionMovil()"
         class="icon-button"
         type="button"
         data-info="Aplicación móvil"
@@ -115,6 +116,56 @@
 
       <p class="modal-description">
         Esta funcionalidad está disponible únicamente para los vendedores.
+      </p>
+
+      <button
+        class="modal-button"
+        type="button"
+        (click)="cerrarModal()"
+      >
+        Entiendo, gracias
+      </button>
+
+    </div>
+
+  </div>
+}
+
+<!-- MENSAJE DE APLICACIÓN MÓVIL -->
+@if (mensajeaplicacionMovil) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+
+    <div
+      class="modal-container"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-titulo"
+      (click)="$event.stopPropagation()"
+    >
+
+      <button
+        class="modal-close"
+        type="button"
+        aria-label="Cerrar ventana"
+        (click)="cerrarModal()"
+      >
+        &times;
+      </button>
+
+      <div class="modal-icon">
+        &#128522;
+      </div>
+
+      <h2 id="modal-titulo">
+        PROXIMAMENTE
+      </h2>
+
+      <p>
+        Estamos trabajando para llegar a ti!
+      </p>
+
+      <p class="modal-description">
+        Muy pronto podrás descargar nuestra aplicación móvil y disfrutar de todas las funcionalidades de MarketAR desde tu dispositivo.
       </p>
 
       <button
