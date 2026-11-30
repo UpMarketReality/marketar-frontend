@@ -84,36 +84,55 @@
 
   <!-- Contenido del Catálogo -->
   @if (!isLoading && products.length > 0) {
-    <!-- Sección 1: Lo más novedoso -->
-    <section class="catalog-section">
-      <div class="section-header">
-        <h2>Lo más novedoso</h2>
-        <button mat-button class="view-all-btn" (click)="selectCategory(undefined)">
-          Ver todos
-          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
-        </button>
-      </div>
-
-      <div class="products-grid">
-        @for (product of newestProducts; track product.productId) {
-          <ng-container *ngTemplateOutlet="productCardTpl; context: { $implicit: product }" />
-        }
-      </div>
-    </section>
-
-    <!-- Sección 2: Lo más vendido -->
-    @if (bestSellerProducts.length > 0) {
+    @if (activeView === 'sections') {
+      <!-- Sección 1: Lo más novedoso -->
       <section class="catalog-section">
         <div class="section-header">
-          <h2>Lo más vendido</h2>
-          <button mat-button class="view-all-btn" (click)="selectCategory(undefined)">
+          <h2>Lo más novedoso</h2>
+          <button mat-button class="view-all-btn" (click)="openViewAll('newest')">
             Ver todos
             <mat-icon iconPositionEnd>arrow_forward</mat-icon>
           </button>
         </div>
 
         <div class="products-grid">
-          @for (product of bestSellerProducts; track product.productId) {
+          @for (product of newestProducts; track product.productId) {
+            <ng-container *ngTemplateOutlet="productCardTpl; context: { $implicit: product }" />
+          }
+        </div>
+      </section>
+
+      <!-- Sección 2: Lo más vendido -->
+      @if (bestSellerProducts.length > 0) {
+        <section class="catalog-section">
+          <div class="section-header">
+            <h2>Lo más vendido</h2>
+            <button mat-button class="view-all-btn" (click)="openViewAll('bestSellers')">
+              Ver todos
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </div>
+
+          <div class="products-grid">
+            @for (product of bestSellerProducts; track product.productId) {
+              <ng-container *ngTemplateOutlet="productCardTpl; context: { $implicit: product }" />
+            }
+          </div>
+        </section>
+      }
+    } @else {
+      <!-- Vista expandida: todos los productos -->
+      <section class="catalog-section">
+        <div class="section-header">
+          <h2>{{ activeViewTitle }} ({{ totalElements }})</h2>
+          <button mat-button class="view-all-btn" (click)="closeViewAll()">
+            <mat-icon>arrow_back</mat-icon>
+            Ver por secciones
+          </button>
+        </div>
+
+        <div class="products-grid">
+          @for (product of products; track product.productId) {
             <ng-container *ngTemplateOutlet="productCardTpl; context: { $implicit: product }" />
           }
         </div>
@@ -169,9 +188,10 @@
   <mat-card class="product-card" [routerLink]="['/producto', product.productId]">
     <div class="image-wrapper">
       <img
-        [src]="(product.mainImageUrl || product.images?.[0]?.url)?.startsWith('/media/') ? 'http://localhost:8080' + (product.mainImageUrl || product.images?.[0]?.url) : (product.mainImageUrl || product.images?.[0]?.url || 'assets/placeholder-mueble.svg')"
+        [src]="resolveImage(product)"
         [alt]="product.name"
         loading="lazy"
+        (error)="onImageError($event)"
       />
 
       <!-- Botón Favorito -->
