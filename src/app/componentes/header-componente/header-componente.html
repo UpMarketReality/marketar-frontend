@@ -8,7 +8,8 @@
     </p>
 
     <nav class="topbar__nav" aria-label="Información de MarketAR">
-      <a routerLink="/perfil-vendedor">
+      <a href="javascript:void(0)"
+        (click)="validarAccesoVendedor()">
         Quiero vender
       </a>
 
@@ -77,3 +78,54 @@
     </nav>
   </div>
 </header>
+
+<!-- MENSAJE DE ACCESO RESTRINGIDO -->
+@if (mostrarMensaje) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+
+    <div
+      class="modal-container"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-titulo"
+      (click)="$event.stopPropagation()"
+    >
+
+      <button
+        class="modal-close"
+        type="button"
+        aria-label="Cerrar ventana"
+        (click)="cerrarModal()"
+      >
+        &times;
+      </button>
+
+      <div class="modal-icon">
+        <span>!</span>
+      </div>
+
+      <h2 id="modal-titulo">
+        Lo siento
+      </h2>
+
+      <p>
+        No puedes acceder a esta opción porque eres un
+        <strong>Comprador</strong>.
+      </p>
+
+      <p class="modal-description">
+        Esta funcionalidad está disponible únicamente para los vendedores.
+      </p>
+
+      <button
+        class="modal-button"
+        type="button"
+        (click)="cerrarModal()"
+      >
+        Entiendo, gracias
+      </button>
+
+    </div>
+
+  </div>
+}
