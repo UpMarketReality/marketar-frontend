@@ -25,7 +25,6 @@ import { VendedorEditarProducto } from './componentes/vendedor-editar-producto/v
 import {
   SolicitarCotizacionComponente
 } from './componentes/solicitar-cotizacion-componente/solicitar-cotizacion-componente';
-import { LandingPage } from './componentes/landing-page/landing-page';
 
 export const routes: Routes = [
   // PANEL DEL VENDEDOR: sin encabezado del comprador
