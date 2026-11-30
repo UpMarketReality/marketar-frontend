@@ -3,6 +3,8 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommerceService } from '../../services/commerce-service';
 import { CartDTO } from '../../model/cart-dto';
+import { resolveImageUrl } from '../../core/utils/image-url';
+import { ProductDTO } from '../../model/product-dto';
 
 @Component({
   selector: 'app-carrito',
@@ -36,6 +38,13 @@ export class Carrito implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+  imagenProducto(product: ProductDTO): string {
+    return resolveImageUrl(
+      product.mainImageUrl ||
+      product.images?.find(img => img.principal)?.url ||
+      product.images?.[0]?.url
+    );
   }
 
   // Eliminar un producto del carrito

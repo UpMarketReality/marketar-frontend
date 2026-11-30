@@ -23,7 +23,7 @@
             <div class="cart-card-body">
               <div class="product-image">
                 <img
-                  [src]="item.product.mainImageUrl?.startsWith('/media/') ? 'http://localhost:8080' + item.product.mainImageUrl : (item.product.mainImageUrl || 'https://placehold.co/200x200?text=Producto')"
+                  [src]="imagenProducto(item.product)"
                   [alt]="item.product.name || 'Producto'"
                 />
               </div>
