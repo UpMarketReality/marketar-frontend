@@ -71,4 +71,10 @@ export class Carrito implements OnInit {
       },
     });
   }
+
+  MensajeEliminar=false;
+
+  confirmarEliminar(): void {
+    this.MensajeEliminar = true;
+  }
 }

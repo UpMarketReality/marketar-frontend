@@ -102,15 +102,62 @@
                 <button
                   type="button"
                   class="btn-delete"
-                  (click)="removeItem(item.itemId)"
+                  (click)="confirmarEliminar()"
                 >
+                
                   <i class="fa-regular fa-trash-can"></i>
                   Eliminar
                 </button>
               </div>
+            </div>   
+          </div>
+          @if (MensajeEliminar) {
+          <div class="modal-overlay" (click)="MensajeEliminar = false">
+
+          <div
+            class="modal-container"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-titulo"
+            (click)="$event.stopPropagation()"
+          >
+
+            <button
+              class="modal-close"
+              type="button"
+              aria-label="Cerrar ventana"
+              (click)="MensajeEliminar = false"
+            >
+              &times;
+            </button>
+
+            <div class="modal-icon">
+              <span>!</span>
             </div>
 
+            <h2 id="modal-titulo">
+              Desea eliminar este producto del carrito?
+            </h2>
+
+            <button
+              class="modal-button"
+              type="button"
+              (click)="MensajeEliminar = false"
+            >
+              Cancelar
+            </button>
+            <button
+              class="modal-button"
+              type="button"
+              (click)="removeItem(item.itemId); MensajeEliminar = false"
+            >
+              Confirmar
+            </button>
+
           </div>
+
+        </div>
+        }
         } @empty {
           @if (!loading() && !error()) {
             <div class="cart-card">
@@ -119,6 +166,7 @@
             </div>
           }
         }
+        
 
       </div>
 
@@ -164,5 +212,8 @@
 
     </div>
   </div>
+  
 </main>
+
+
 
