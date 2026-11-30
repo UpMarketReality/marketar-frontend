@@ -21,7 +21,7 @@ import {Router} from '@angular/router';
 import { MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {CommerceService} from '../../services/commerce-service';
 import {AuthService} from '../../core/auth/auth.service';
-import { environment } from '../../../environments/environment';
+import { resolveImageUrl } from '../../core/utils/image-url';
 
 @Component({
   selector: 'app-catalog',
@@ -76,7 +76,6 @@ export class CatalogComponent implements OnInit, OnDestroy {
   // Favoritos locales (opcional si aún no tienes endpoint de favoritos)
   favoriteIds = new Set<number>();
 
-  private readonly backendOrigin = new URL(environment.apiUrl).origin;
   readonly placeholderImage = 'placeholder-mueble.svg';
 
   ngOnInit(): void {
@@ -325,10 +324,11 @@ export class CatalogComponent implements OnInit, OnDestroy {
   }
 
   resolveImage(p: ProductDTO): string {
-    const url = p.mainImageUrl || p.images?.[0]?.url;
-    if (!url) return this.placeholderImage;
-    if (/^https?:\/\//i.test(url)) return url;
-    return url.startsWith('/') ? this.backendOrigin + url : url;
+    return resolveImageUrl(
+      p.mainImageUrl ||
+      p.images?.find(img => img.principal)?.url ||
+      p.images?.[0]?.url
+    );
   }
 
   onImageError(e: Event): void {
