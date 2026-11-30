@@ -30,14 +30,6 @@ import {
 import { LandingPage } from './componentes/landing-page/landing-page';
 
 export const routes: Routes = [
-  // LANDING PAGE: página institucional con su propio encabezado y pie de página.
-  // "Ayuda", "Sobre nosotros" y "Contáctanos" llegan aquí con un fragmento (#seccion).
-  {
-    path: 'landing-page',
-    component: LandingPage,
-    title: 'MarketAR | Diseña y conecta con fabricantes',
-  },
-
   // PANEL DEL VENDEDOR: sin encabezado del comprador
   {
     path: 'vendedor',
@@ -145,6 +137,8 @@ export const routes: Routes = [
       { path: 'catalogo', component: CatalogComponent },
       { path: 'producto/:productId', component: DetalleProductos },
       { path: 'home1', component: Home1 },
+      // Ayuda, Sobre nosotros y Contáctanos (una sola página, con el encabezado general)
+      { path: 'landing-page', component: LandingPage },
       {
         path: 'disenos-guardados',
         component: DisenosGuardados,

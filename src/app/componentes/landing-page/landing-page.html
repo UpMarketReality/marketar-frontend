@@ -1,0 +1,248 @@
+<!-- INTRODUCCIÓN + ACCESOS RÁPIDOS -->
+<section class="info-hero">
+  <div class="container">
+    <span class="eyebrow">Centro de información</span>
+    <h1>¿En qué podemos <span class="text-primary">ayudarte</span>?</h1>
+    <p>
+      Aprende a usar MarketAR, conoce al equipo detrás del proyecto y encuentra cómo comunicarte con
+      nosotros, todo en un solo lugar.
+    </p>
+
+    <div class="quick-links">
+      <a class="quick-card" href="#ayuda" (click)="scrollTo('ayuda', $event)">
+        <span class="quick-icon"><mat-icon svgIcon="lp-help"></mat-icon></span>
+        <span><strong>Ayuda</strong><small>Cómo funciona y guía AR</small></span>
+      </a>
+      <a class="quick-card" href="#sobre-nosotros" (click)="scrollTo('sobre-nosotros', $event)">
+        <span class="quick-icon"><mat-icon svgIcon="lp-users"></mat-icon></span>
+        <span><strong>Sobre nosotros</strong><small>Misión, valores y equipo</small></span>
+      </a>
+      <a class="quick-card" href="#contacto" (click)="scrollTo('contacto', $event)">
+        <span class="quick-icon"><mat-icon svgIcon="lp-mail"></mat-icon></span>
+        <span><strong>Contáctanos</strong><small>Teléfono, correo y dirección</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== AYUDA =========================== -->
+<section id="ayuda" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Ayuda</span>
+      <h2>¿Cómo funciona MarketAR?</h2>
+      <p>De tu imaginación a tu sala en solo tres sencillos pasos</p>
+    </div>
+
+    <article class="step">
+      <div class="step-copy">
+        <span class="step-label">Paso 01</span>
+        <h3>Usa nuestra <span class="text-primary">Inteligencia Artificial</span> para dar vida a tus ideas</h3>
+        <p>
+          Describe con palabras, bocetos o referencias el mueble o decoración que buscas. Nuestro motor de IA
+          generativa creará modelos 3D y planos precisos al instante.
+        </p>
+        <ul class="benefits">
+          <li><mat-icon svgIcon="lp-check"></mat-icon> Personalización de texturas, madera y medidas</li>
+          <li><mat-icon svgIcon="lp-check"></mat-icon> Generación 3D en pocos segundos</li>
+        </ul>
+        <a class="btn btn-primary" routerLink="/empieza-acrear">
+          Empieza a crear <mat-icon svgIcon="arrow-right"></mat-icon>
+        </a>
+      </div>
+      <img class="step-image" src="/landing-assets/diseno-con-ia.png" alt="Persona trabajando en los planos de un diseño" width="550" height="340" loading="lazy" />
+    </article>
+
+    <article class="step step-reversed">
+      <img class="step-image" src="/landing-assets/visualizacion-3d-sala.png" alt="Sillón amarillo ubicado en una habitación" width="550" height="340" loading="lazy" />
+      <div class="step-copy">
+        <span class="step-label">Paso 02</span>
+        <h3>Visualiza tus creaciones <span class="text-primary">en tu propio hogar</span> con Realidad Aumentada</h3>
+        <p>
+          Apunta con la cámara de tu smartphone o tablet y coloca el diseño a escala 1:1 en tu espacio.
+          Comprueba cómo combinan la luz, las proporciones y los colores.
+        </p>
+        <ul class="benefits">
+          <li><mat-icon svgIcon="lp-check"></mat-icon> Compatible con iOS y Android sin apps pesadas</li>
+          <li><mat-icon svgIcon="lp-check"></mat-icon> Precisión milimétrica en dimensiones reales</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-copy">
+        <span class="step-label">Paso 03</span>
+        <h3>Nuestros <span class="text-primary">emprendedores y artesanos</span> hacen realidad tu diseño</h3>
+        <p>
+          Conectamos tu modelo con talleres y carpinteros calificados locales. Recibe cotizaciones justas,
+          apoya el talento de tu región y recibe el producto final en tu puerta.
+        </p>
+        <ul class="benefits">
+          <li><mat-icon svgIcon="lp-check"></mat-icon> Materiales sostenibles y de alta calidad</li>
+          <li><mat-icon svgIcon="lp-check"></mat-icon> Garantía de satisfacción y pago seguro</li>
+        </ul>
+        <a class="btn btn-outline" routerLink="/catalogo">
+          Ver catálogo <mat-icon svgIcon="arrow-right"></mat-icon>
+        </a>
+      </div>
+      <img class="step-image" src="/landing-assets/toalla-jabon.png" alt="Toallas, flores y productos de decoración" width="550" height="340" loading="lazy" />
+    </article>
+
+    <!-- Guía de Realidad Aumentada -->
+    <div class="ar-grid">
+      <div class="ar-preview" #arPreview>
+        <img src="/landing-assets/left-side-3d-preview.png" alt="Teléfono mostrando la proyección de un mueble en una sala" width="649" height="778" loading="lazy" />
+        <div class="preview-controls">
+          <button type="button" (click)="rotatePreview()"><mat-icon svgIcon="lp-rotate"></mat-icon> Girar 360°</button>
+          <button type="button" (click)="toggleFullscreen()"><mat-icon svgIcon="lp-expand"></mat-icon> Pantalla completa</button>
+        </div>
+      </div>
+
+      <div class="ar-instructions">
+        <span class="step-label"><mat-icon svgIcon="lp-ar"></mat-icon> Guía de Realidad Aumentada</span>
+        <h3>Proyéctalo en tu propia sala</h3>
+        <p>
+          Para comprobar si un mueble encaja en tu espacio, abre la cámara de tu celular o tablet y escanea
+          el siguiente código QR.
+        </p>
+        <div class="qr-card">
+          <img src="/landing-assets/qr-code.png" alt="Código QR para abrir la vista AR" width="140" height="140" loading="lazy" />
+          <div>
+            <h4>Pruébalo a escala real (1:1)</h4>
+            <p>Apunta con la cámara de tu dispositivo móvil para activar la Realidad Aumentada sin descargar aplicaciones extra.</p>
+          </div>
+        </div>
+        <label for="ar-link">O envíate el enlace por mensaje:</label>
+        <div class="copy-link">
+          <input #arLink id="ar-link" [value]="arShareLink" readonly />
+          <button type="button" (click)="copyArLink()"><mat-icon svgIcon="lp-copy"></mat-icon> Copiar enlace</button>
+        </div>
+        <p class="status" role="status" aria-live="polite">{{ arStatus() }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SOBRE NOSOTROS ======================= -->
+<section id="sobre-nosotros" class="section section-soft">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Sobre nosotros</span>
+      <h2>Quiénes somos</h2>
+      <p class="about-text">
+        <strong>MarketAR</strong> es una empresa de tecnología emergente nacida de la innovación de un equipo
+        de jóvenes estudiantes y profesionales. Nuestra misión es transformar la experiencia de compra en
+        línea en América Latina, resolviendo una de sus mayores limitaciones:
+        <strong>la falta de interacción con el producto.</strong>
+      </p>
+    </div>
+
+    <div class="values-card">
+      <h3>Nuestra visión y valores</h3>
+      <p>
+        Brindar a los usuarios una experiencia de compra en línea superior a la tradicional, aprovechando
+        tecnologías de vanguardia como el 3D y la realidad aumentada.
+      </p>
+      <ul class="values-grid">
+        <li><mat-icon svgIcon="lp-bulb"></mat-icon> Innovación</li>
+        <li><mat-icon svgIcon="lp-shield"></mat-icon> Confianza</li>
+        <li><mat-icon svgIcon="lp-heart"></mat-icon> Comprometidos</li>
+        <li><mat-icon svgIcon="lp-award"></mat-icon> Excelencia</li>
+        <li><mat-icon svgIcon="lp-leaf"></mat-icon> Responsabilidad</li>
+        <li><mat-icon svgIcon="lp-team"></mat-icon> Colaboración</li>
+      </ul>
+    </div>
+
+    <h3 class="team-heading">Conoce al equipo</h3>
+    <div class="team-grid">
+      <article class="team-card">
+        <span class="team-initials">DP</span>
+        <h4>David K. Paredes Ocas</h4>
+        <p class="team-degree">Ingeniería de Sistemas de Información</p>
+        <p>Estudiante de Ingeniería de Sistemas de Información, motivado, disciplinado y proactivo. Apasionado por la optimización de procesos y la gestión de proyectos tecnológicos.</p>
+      </article>
+      <article class="team-card">
+        <span class="team-initials">CP</span>
+        <h4>Cristofher A. Pacheco</h4>
+        <p class="team-degree">Ingeniería de Sistemas de Información</p>
+        <p>Estudiante de Ingeniería de Sistemas de Información, comprometido, responsable y con ganas de aprender algo nuevo. Enfocado en el desarrollo de software y arquitecturas escalables.</p>
+      </article>
+      <article class="team-card">
+        <span class="team-initials">AS</span>
+        <h4>André A. Sernaque</h4>
+        <p class="team-degree">Ingeniería de Sistemas de Información</p>
+        <p>Estudiante de Ingeniería de Sistemas de Información, curioso sobre cómo la tecnología puede mejorar la calidad de vida. Especializado en diseño de interfaces y experiencia de usuario.</p>
+      </article>
+      <article class="team-card">
+        <span class="team-initials">JS</span>
+        <h4>Jhordy J. Salazar</h4>
+        <p class="team-degree">Ingeniería de Sistemas de Información</p>
+        <p>Estudiante de Ingeniería de Sistemas de Información, proactivo, perseverante y responsable. Orientado a la integración de inteligencia artificial e innovación en aplicaciones cotidianas.</p>
+      </article>
+      <article class="team-card">
+        <span class="team-initials">JM</span>
+        <h4>Joaquin E. Mantilla</h4>
+        <p class="team-degree">Ingeniería de Sistemas de Información</p>
+        <p>Estudiante de Ingeniería de Sistemas de Información, analítico y altamente resolutivo. Dedicado al despliegue de infraestructuras en la nube y la seguridad de la información.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CONTÁCTANOS ========================= -->
+<section id="contacto" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Contáctanos</span>
+      <h2>Estamos para ayudarte</h2>
+      <p>Escríbenos o llámanos y nuestro equipo de soporte te responderá lo antes posible.</p>
+    </div>
+
+    <div class="contact-grid">
+      <article class="contact-card">
+        <span class="quick-icon"><mat-icon svgIcon="lp-phone"></mat-icon></span>
+        <h4>Teléfono</h4>
+        <a href="tel:+51987654321">(+51) 987 654 321</a>
+      </article>
+      <article class="contact-card">
+        <span class="quick-icon"><mat-icon svgIcon="lp-mail"></mat-icon></span>
+        <h4>Correo</h4>
+        <a href="mailto:soporte@marketar.pe">soporte&#64;marketar.pe</a>
+      </article>
+      <article class="contact-card">
+        <span class="quick-icon"><mat-icon svgIcon="lp-pin"></mat-icon></span>
+        <h4>Dirección</h4>
+        <p>Lima, Perú / Carrera 30 # 14 - 76</p>
+      </article>
+    </div>
+
+    <div class="contact-extra">
+      <article class="extra-card">
+        <span class="quick-icon"><mat-icon svgIcon="lp-store"></mat-icon></span>
+        <div>
+          <h4>¿Eres emprendedor o artesano?</h4>
+          <p>Publica tus productos y recibe solicitudes de cotización de compradores de todo el país.</p>
+          <a class="btn btn-primary" routerLink="/vendedor/registro">
+            Quiero vender <mat-icon svgIcon="arrow-right"></mat-icon>
+          </a>
+        </div>
+      </article>
+      <article class="extra-card">
+        <span class="quick-icon"><mat-icon svgIcon="lp-mobile"></mat-icon></span>
+        <div>
+          <h4>Descarga la app MarketAR</h4>
+          <p>Escanea tu espacio, proyecta muebles en AR y recibe cotizaciones desde tu celular.</p>
+          <div class="store-buttons">
+            <button type="button" (click)="showStore('App Store')"><small>iOS</small>App Store</button>
+            <button type="button" (click)="showStore('Google Play')"><small>Android</small>Google Play</button>
+          </div>
+          <p class="status" role="status" aria-live="polite">{{ appStatus() }}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER COMPARTIDO (el mismo de toda la app) -->
+<app-footer></app-footer>
